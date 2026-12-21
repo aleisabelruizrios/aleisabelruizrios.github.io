@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HITSTER — Custom QR Card Generator & Hidden Player</title>
+  <title>ECEM'S HITSTER</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
@@ -182,71 +182,6 @@
         <button class="btn btn-secondary" onclick="toggleScanner()" id="btn-scan">Open Camera QR Scanner</button>
         <div id="scanner-reader"></div>
       </div>
-    </section>
-
-    <!-- CARDS VIEW -->
-    <section id="view-cards" class="view">
-      <div class="controls no-print">
-        <div class="field" style="flex:1;min-width:260px;">
-          <label for="base-url">Base URL (your live GitHub Pages URL)</label>
-          <input type="text" id="base-url" placeholder="https://aleisabelruizrios.github.io/" />
-        </div>
-        <div class="field">
-          <label for="range-start">From #</label>
-          <input type="number" id="range-start" value="1" min="1" max="350" style="width:76px;" />
-        </div>
-        <div class="field">
-          <label for="range-end">To #</label>
-          <input type="number" id="range-end" value="9" min="1" max="350" style="width:76px;" />
-        </div>
-        <button class="btn btn-secondary" onclick="renderCards()">Generate Sheets</button>
-        <button class="btn btn-primary" onclick="window.print()">Print Cards</button>
-      </div>
-
-      <div class="template-panel no-print">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <strong style="font-size:0.9rem;">63×63mm Card Template Customizer (Front &amp; Back Embedded)</strong>
-          <button class="btn btn-secondary btn-small" onclick="resetTemplate()">Reset to Uploaded Template</button>
-        </div>
-        <div class="template-grid">
-          <div class="field">
-            <label for="tpl-title">Front Header Text</label>
-            <input type="text" id="tpl-title" value="Eçem's Expansion Pack" oninput="applyTemplateStyles()" />
-          </div>
-          <div class="field">
-            <label for="tpl-front-img">Override Front Artwork (optional)</label>
-            <input type="file" id="tpl-front-img" accept="image/*" onchange="handleImageUpload(event, 'front')" />
-          </div>
-          <div class="field">
-            <label for="tpl-back-img">Override Back Artwork (optional)</label>
-            <input type="file" id="tpl-back-img" accept="image/*" onchange="handleImageUpload(event, 'back')" />
-          </div>
-          <div class="field">
-            <label for="tpl-text-color">Text Color</label>
-            <input type="color" id="tpl-text-color" value="#ffffff" oninput="applyTemplateStyles()" />
-          </div>
-          <div class="field">
-            <label for="tpl-qr-bg">QR Box Color</label>
-            <input type="color" id="tpl-qr-bg" value="#ffffff" oninput="applyTemplateStyles()" />
-          </div>
-          <div class="field">
-            <label for="tpl-qr-size">QR Size (mm)</label>
-            <input type="number" id="tpl-qr-size" value="23" min="18" max="36" oninput="renderCards()" />
-          </div>
-          <div class="field">
-            <label for="tpl-title-size">Header Font Size (pt)</label>
-            <input type="number" id="tpl-title-size" value="13" min="9" max="18" step="0.5" oninput="applyTemplateStyles()" />
-          </div>
-          <div class="field" style="justify-content:end;">
-            <label><input type="checkbox" id="tpl-show-num" checked onchange="renderCards()" /> Show card # under QR</label>
-          </div>
-        </div>
-      </div>
-
-      <p class="no-print" style="color:var(--muted);font-size:0.85rem;margin-bottom:12px;">
-        Print <strong>double-sided (flip on long edge)</strong>. Each 9-card front sheet uses your uploaded front template (yellow circle masked out with QR centered) and is followed by a horizontally mirrored back sheet using your uploaded back template.
-      </p>
-      <div id="cards-output"></div>
     </section>
 
     <!-- LIBRARY VIEW -->
